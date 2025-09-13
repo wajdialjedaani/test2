@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Budget Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f4f8;
+            color: #333;
+        }
+        header {
+            background-color: #007bff;
+            color: white;
+            padding: 1rem;
+            text-align: center;
+        }
+        nav {
+            background-color: #0056b3;
+            padding: 0.5rem;
+        }
+        nav a {
+            color: white;
+            margin: 0 1rem;
+            text-decoration: none;
+        }
+        main {
+            padding: 1rem;
+            max-width: 800px;
+            margin: auto;
+        }
+        section {
+            margin-bottom: 2rem;
+        }
+        label {
+            display: block;
+            margin: 0.5rem 0;
+        }
+        input[type="number"], input[type="text"] {
+            width: 100%;
+            padding: 0.5rem;
+            margin-bottom: 1rem;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        button:disabled {
+            background-color: #ccc;
+        }
+        .result {
+            background-color: #e2e3e5;
+            padding: 1rem;
+            border-radius: 4px;
+            margin-top: 1rem;
+        }
+        .error {
+            color: red;
+            margin-top: -1rem;
+            margin-bottom: 1rem;
+        }
+        footer {
+            text-align: center;
+            padding: 1rem;
+            background-color: #007bff;
+            color: white;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="#main" class="skip-link">Skip to main content</a>
+    <header>
+        <h1>Interactive Budget Calculator</h1>
+    </header>
+    <nav aria-label="Main Navigation">
+        <a href="#calculator">Calculator</a>
+        <a href="#about">About</a>
+    </nav>
+    <main id="main">
+        <section id="calculator">
+            <h2>Calculate Your Budget</h2>
+            <form id="budget-form" aria-labelledby="calculator">
+                <label for="income">Monthly Income:</label>
+                <input type="number" id="income" name="income" required aria-required="true" autocomplete="off" placeholder="Enter your income" />
+                <label for="expenses">Monthly Expenses:</label>
+                <input type="number" id="expenses" name="expenses" required aria-required="true" autocomplete="off" placeholder="Enter your expenses" />
+                <button type="submit">Calculate</button>
+                <p class="error" id="error-message" aria-live="assertive"></p>
+            </form>
+            <div class="result" id="result" aria-hidden="true">
+                <h3>Budget Summary</h3>
+                <p id="summary"></p>
+            </div>
+        </section>
+        <section id="about">
+            <h2>About This Tool</h2>
+            <p>This budget calculator helps you manage your finances by allowing you to input your income and expenses, giving you a clear picture of your financial situation.</p>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2023 Interactive Budget Calculator</p>
+    </footer>
+    <script>
+        document.getElementById('budget-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const income = parseFloat(document.getElementById('income').value);
+            const expenses = parseFloat(document.getElementById('expenses').value);
+            const errorMessage = document.getElementById('error-message');
+            const resultDiv = document.getElementById('result');
+            const summary = document.getElementById('summary');
+
+            if (isNaN(income) || isNaN(expenses)) {
+                errorMessage.textContent = 'Please enter valid numbers for income and expenses.';
+                resultDiv.setAttribute('aria-hidden', 'true');
+                return;
+            }
+
+            errorMessage.textContent = '';
+            const balance = income - expenses;
+            summary.textContent = `Your balance is $${balance.toFixed(2)}.`;
+            resultDiv.setAttribute('aria-hidden', 'false');
+        });
+    </script>
+</body>
+</html>

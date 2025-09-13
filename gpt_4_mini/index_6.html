@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accessible Recipe Sharing</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f9f9f9;
+            color: #333;
+        }
+        header {
+            background-color: #4CAF50;
+            color: white;
+            padding: 1rem;
+            text-align: center;
+        }
+        nav {
+            margin: 1rem 0;
+        }
+        nav a {
+            color: white;
+            margin: 0 1rem;
+            text-decoration: none;
+        }
+        main {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 1rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        h2 {
+            color: #4CAF50;
+        }
+        form {
+            margin-bottom: 2rem;
+        }
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+        input, textarea, select {
+            width: 100%;
+            padding: 0.5rem;
+            margin-bottom: 1rem;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .recipe {
+            border: 1px solid #ccc;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 4px;
+        }
+        .rating {
+            margin-top: 1rem;
+        }
+        .error {
+            color: red;
+        }
+        .success {
+            color: green;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Recipe Sharing Platform</h1>
+        <nav aria-label="Main Navigation">
+            <a href="#submit-recipe">Submit a Recipe</a>
+            <a href="#view-recipes">View Recipes</a>
+        </nav>
+    </header>
+    <main>
+        <a href="#main-content" class="skip-link">Skip to main content</a>
+        <section id="submit-recipe">
+            <h2>Submit Your Recipe</h2>
+            <form id="recipe-form" aria-labelledby="submit-recipe">
+                <label for="recipe-name">Recipe Name <span aria-hidden="true">*</span></label>
+                <input type="text" id="recipe-name" name="recipe-name" required aria-required="true" aria-describedby="recipe-name-help">
+                <small id="recipe-name-help">Enter the name of your recipe.</small>
+
+                <label for="ingredients">Ingredients <span aria-hidden="true">*</span></label>
+                <textarea id="ingredients" name="ingredients" rows="4" required aria-required="true" aria-describedby="ingredients-help"></textarea>
+                <small id="ingredients-help">List all ingredients needed.</small>
+
+                <label for="instructions">Instructions <span aria-hidden="true">*</span></label>
+                <textarea id="instructions" name="instructions" rows="4" required aria-required="true" aria-describedby="instructions-help"></textarea>
+                <small id="instructions-help">Describe how to prepare the recipe.</small>
+
+                <button type="submit">Submit Recipe</button>
+                <div id="form-feedback" aria-live="polite"></div>
+            </form>
+        </section>
+
+        <section id="view-recipes">
+            <h2>View Recipes</h2>
+            <label for="search-ingredient">Search by Ingredient:</label>
+            <input type="text" id="search-ingredient" placeholder="Enter an ingredient">
+            <div id="recipe-list"></div>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2023 Recipe Sharing Platform. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const recipeForm = document.getElementById('recipe-form');
+        const recipeList = document.getElementById('recipe-list');
+        const formFeedback = document.getElementById('form-feedback');
+        const searchInput = document.getElementById('search-ingredient');
+
+        let recipes = [];
+
+        recipeForm.addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const recipeName = document.getElementById('recipe-name').value;
+            const ingredients = document.getElementById('ingredients').value;
+            const instructions = document.getElementById('instructions').value;
+
+            const newRecipe = {
+                name: recipeName,
+                ingredients: ingredients.split(',').map(item => item.trim()),
+                instructions: instructions
+            };
+
+            recipes.push(newRecipe);
+            formFeedback.textContent = 'Recipe submitted successfully!';
+            formFeedback.className = 'success';
+            recipeForm.reset();
+            displayRecipes();
+        });
+
+        searchInput.addEventListener('input', function() {
+            displayRecipes();
+        });
+
+        function displayRecipes() {
+            const searchTerm = searchInput.value.toLowerCase();
+            recipeList.innerHTML = '';
+
+            const filteredRecipes = recipes.filter(recipe => 
+                recipe.ingredients.some(ingredient => ingredient.toLowerCase().includes(searchTerm))
+            );
+
+            filteredRecipes.forEach(recipe => {
+                const recipeDiv = document.createElement('div');
+                recipeDiv.className = 'recipe';
+                recipeDiv.innerHTML = `
+                    <h3>${recipe.name}</h3>
+                    <p><strong>Ingredients:</strong> ${recipe.ingredients.join(', ')}</p>
+                    <p><strong>Instructions:</strong> ${recipe.instructions}</p>
+                `;
+                recipeList.appendChild(recipeDiv);
+            });
+
+            if (filteredRecipes.length === 0) {
+                recipeList.innerHTML = '<p>No recipes found for that ingredient.</p>';
+            }
+        }
+    </script>
+</body>
+</html>

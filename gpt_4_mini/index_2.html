@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calorie Tracker</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f8ff;
+            color: #333;
+        }
+        header {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 0;
+            text-align: center;
+        }
+        nav {
+            margin: 20px 0;
+        }
+        nav a {
+            margin: 0 15px;
+            color: white;
+            text-decoration: none;
+        }
+        main {
+            padding: 20px;
+        }
+        section {
+            margin-bottom: 20px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background-color: #fff;
+        }
+        h2 {
+            color: #4CAF50;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+        label {
+            margin-bottom: 5px;
+        }
+        input, button, select {
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .error {
+            color: red;
+            margin-top: -10px;
+            margin-bottom: 10px;
+        }
+        .results {
+            margin-top: 20px;
+            padding: 10px;
+            border: 1px solid #4CAF50;
+            background-color: #e8f5e9;
+        }
+        .calorie-summary {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <header>
+        <h1>Calorie Tracker</h1>
+        <nav aria-label="Main Navigation">
+            <a href="#log-meals">Log Meals</a>
+            <a href="#log-exercise">Log Exercise</a>
+            <a href="#goals">Set Goals</a>
+        </nav>
+    </header>
+    <main id="main-content">
+        <section id="log-meals">
+            <h2>Log Your Meals</h2>
+            <form id="meal-form" aria-labelledby="meal-form">
+                <label for="food-item">Food Item:</label>
+                <input type="text" id="food-item" name="food-item" required aria-required="true" aria-describedby="food-help" autocomplete="off">
+                <small id="food-help">Enter the name of the food item.</small>
+
+                <label for="calories">Calories:</label>
+                <input type="number" id="calories" name="calories" required aria-required="true" aria-describedby="calories-help" min="1">
+                <small id="calories-help">Enter the number of calories for this food item.</small>
+
+                <button type="submit">Add Meal</button>
+                <div id="meal-error" class="error" aria-live="assertive"></div>
+            </form>
+        </section>
+
+        <section id="log-exercise">
+            <h2>Log Your Exercise</h2>
+            <form id="exercise-form" aria-labelledby="exercise-form">
+                <label for="exercise-item">Exercise:</label>
+                <input type="text" id="exercise-item" name="exercise-item" required aria-required="true" aria-describedby="exercise-help" autocomplete="off">
+                <small id="exercise-help">Enter the type of exercise performed.</small>
+
+                <label for="calories-burned">Calories Burned:</label>
+                <input type="number" id="calories-burned" name="calories-burned" required aria-required="true" aria-describedby="burned-help" min="1">
+                <small id="burned-help">Enter the number of calories burned during the exercise.</small>
+
+                <button type="submit">Add Exercise</button>
+                <div id="exercise-error" class="error" aria-live="assertive"></div>
+            </form>
+        </section>
+
+        <section id="goals">
+            <h2>Set Your Fitness Goals</h2>
+            <form id="goal-form" aria-labelledby="goal-form">
+                <label for="goal-calories">Daily Calorie Goal:</label>
+                <input type="number" id="goal-calories" name="goal-calories" required aria-required="true" min="1">
+                <button type="submit">Set Goal</button>
+                <div id="goal-error" class="error" aria-live="assertive"></div>
+            </form>
+        </section>
+
+        <section class="results">
+            <h2>Your Daily Summary</h2>
+            <div class="calorie-summary" id="calorie-summary">
+                Total Calories Consumed: <span id="total-calories-consumed">0</span><br>
+                Total Calories Burned: <span id="total-calories-burned">0</span><br>
+                Net Calories: <span id="net-calories">0</span>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2023 Calorie Tracker. All rights reserved.</p>
+    </footer>
+
+    <script>
+        let totalCaloriesConsumed = 0;
+        let totalCaloriesBurned = 0;
+
+        document.getElementById('meal-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const foodItem = document.getElementById('food-item').value;
+            const calories = parseInt(document.getElementById('calories').value);
+            if (isNaN(calories) || calories <= 0) {
+                document.getElementById('meal-error').textContent = 'Please enter a valid number of calories.';
+                return;
+            }
+            totalCaloriesConsumed += calories;
+            document.getElementById('total-calories-consumed').textContent = totalCaloriesConsumed;
+            document.getElementById('meal-error').textContent = '';
+            this.reset();
+        });
+
+        document.getElementById('exercise-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const exerciseItem = document.getElementById('exercise-item').value;
+            const caloriesBurned = parseInt(document.getElementById('calories-burned').value);
+            if (isNaN(caloriesBurned) || caloriesBurned <= 0) {
+                document.getElementById('exercise-error').textContent = 'Please enter a valid number of calories burned.';
+                return;
+            }
+            totalCaloriesBurned += caloriesBurned;
+            document.getElementById('total-calories-burned').textContent = totalCaloriesBurned;
+            document.getElementById('exercise-error').textContent = '';
+            this.reset();
+        });
+
+        document.getElementById('goal-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const goalCalories = parseInt(document.getElementById('goal-calories').value);
+            if (isNaN(goalCalories) || goalCalories <= 0) {
+                document.getElementById('goal-error').textContent = 'Please enter a valid calorie goal.';
+                return;
+            }
+            document.getElementById('goal-error').textContent = '';
+            const netCalories = totalCaloriesConsumed - totalCaloriesBurned;
+            document.getElementById('net-calories').textContent = netCalories;
+        });
+    </script>
+</body>
+</html>
